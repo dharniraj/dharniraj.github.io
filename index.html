@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharni Raj T | DAISOLTECH</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, #26364a 0%, transparent 35%),
+        radial-gradient(circle at bottom right, #10263d 0%, transparent 40%),
+        #070b11;
+    color: #fff;
+    padding: 20px;
+}
+
+.business-card {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 590px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    background: linear-gradient(135deg, #101821, #080c12);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 28px;
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.55),
+        inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+.business-card::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.08);
+    left: -220px;
+    top: -150px;
+}
+
+.business-card::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.06);
+    right: -130px;
+    bottom: -130px;
+}
+
+.brand-section {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.07),
+        rgba(255,255,255,.015)
+    );
+    border-right: 1px solid rgba(255,255,255,.08);
+}
+
+.logo {
+    width: 95px;
+    height: 95px;
+    margin-bottom: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        #f3f5f7,
+        #9ba3ab 45%,
+        #59616a
+    );
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.35),
+        inset 0 1px 2px rgba(255,255,255,.8);
+}
+
+.logo span {
+    font-size: 55px;
+    font-weight: 800;
+    color: #111820;
+    letter-spacing: -5px;
+}
+
+.firm-name {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    line-height: 1;
+    background: linear-gradient(90deg,#fff,#aeb7c0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+    margin-top: 17px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #8996a3;
+    text-transform: uppercase;
+    line-height: 1.7;
+}
+
+.divider {
+    width: 65px;
+    height: 2px;
+    margin-top: 30px;
+    background: linear-gradient(90deg,#fff,transparent);
+}
+
+.details-section {
+    position: relative;
+    z-index: 2;
+    padding: 55px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.director-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #8794a2;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.director-name {
+    font-size: 46px;
+    line-height: 1.05;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.designation {
+    margin-top: 12px;
+    font-size: 17px;
+    color: #b5bec7;
+    font-weight: 500;
+}
+
+.contact-list {
+    margin-top: 42px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    color: #dce2e7;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .25s ease;
+}
+
+.contact-item:hover {
+    color: #fff;
+    transform: translateX(4px);
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.08);
+    font-size: 17px;
+}
+
+.contact-text small {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #6e7b87;
+    margin-bottom: 3px;
+}
+
+.bottom-line {
+    margin-top: 45px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.website {
+    color: #aeb8c1;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.qr {
+    width: 65px;
+    height: 65px;
+    border: 4px solid white;
+    background:
+        linear-gradient(45deg,#111 25%,transparent 25%) 0 0/12px 12px,
+        linear-gradient(-45deg,#111 25%,transparent 25%) 0 0/12px 12px,
+        linear-gradient(45deg,transparent 75%,#111 75%) 0 0/12px 12px,
+        linear-gradient(-45deg,transparent 75%,#111 75%) 0 0/12px 12px,
+        white;
+}
+
+@media (max-width:750px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .business-card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        border-radius: 22px;
+    }
+
+    .brand-section {
+        padding: 40px 30px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .logo {
+        width: 75px;
+        height: 75px;
+        margin-bottom: 25px;
+        border-radius: 20px;
+    }
+
+    .logo span {
+        font-size: 43px;
+    }
+
+    .firm-name {
+        font-size: 32px;
+    }
+
+    .tagline {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .details-section {
+        padding: 40px 30px;
+    }
+
+    .director-name {
+        font-size: 36px;
+    }
+
+    .contact-list {
+        margin-top: 32px;
+    }
+
+    .bottom-line {
+        margin-top: 35px;
+    }
+}
+
+@media (max-width:400px) {
+
+    .director-name {
+        font-size: 31px;
+    }
+
+    .firm-name {
+        font-size: 28px;
+    }
+
+    .contact-item {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="business-card">
+
+    <section class="brand-section">
+
+        <div class="logo">
+            <span>D</span>
+        </div>
+
+        <div class="firm-name">
+            DAISOLTECH
+        </div>
+
+        <div class="tagline">
+            Distributed AI<br>
+            SaaS Solutions · IoT · Automation
+        </div>
+
+        <div class="divider"></div>
+
+    </section>
+
+    <section class="details-section">
+
+        <div class="director-label">
+            Director
+        </div>
+
+        <h1 class="director-name">
+            Dharni Raj T
+        </h1>
+
+        <div class="designation">
+            Director · DAISOLTECH
+        </div>
+
+        <div class="contact-list">
+
+            <a class="contact-item" href="tel:+919841245833">
+                <div class="icon">☎</div>
+                <div class="contact-text">
+                    <small>Mobile</small>
+                    +91 98412 45833
+                </div>
+            </a>
+
+            <a class="contact-item" href="mailto:dharni@daisoltech.com">
+                <div class="icon">✉</div>
+                <div class="contact-text">
+                    <small>Email</small>
+                    dharni@daisoltech.com
+                </div>
+            </a>
+
+            <a class="contact-item"
+               href="https://daisoltech.com"
+               target="_blank"
+               rel="noopener">
+                <div class="icon">↗</div>
+                <div class="contact-text">
+                    <small>Website</small>
+                    daisoltech.com
+                </div>
+            </a>
+
+        </div>
+
+        <div class="bottom-line">
+
+            <div class="website">
+                DAISOLTECH.COM
+            </div>
+
+            <div class="qr"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
